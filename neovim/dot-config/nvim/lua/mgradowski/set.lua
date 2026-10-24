@@ -1,5 +1,7 @@
 vim.opt.guicursor = ""
 
+vim.o.exrc = true
+
 vim.opt.nu = true
 vim.opt.relativenumber = true
 
