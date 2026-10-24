@@ -10,6 +10,10 @@ export LANG=en_US.UTF-8
 export LANGUAGE=en_US.UTF-8
 export LC_ALL=en_US.UTF-8
 
+# opencode web search (Exa). EXA_API_KEY is a secret, set it out-of-band:
+#   set -Ux EXA_API_KEY <key>
+set -gx OPENCODE_ENABLE_EXA 1
+
 set -U fish_greeting
 
 

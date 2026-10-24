@@ -1,0 +1,72 @@
+{
+    "$schema": "https://opencode.ai/config.json",
+    "plugin": [],
+    "provider": {
+        "openrouter": {
+            "models": {
+                "z-ai/glm-5.2": {
+                    "limit": {
+                        "context": 1000000,
+                        "output": 1000000
+                    }
+                }
+            }
+        }
+    },
+    "mcp": {
+        "servers": {
+            "context7": {
+                "type": "remote",
+                "url": "https://mcp.context7.com/mcp"
+            },
+            "gh_grep": {
+                "type": "remote",
+                "url": "https://mcp.grep.app"
+            }
+        }
+    },
+    "tools": {
+        "context7*": false,
+        "gh_grep*": false
+    },
+    "tool_output": {
+        "max_lines": 400,
+        "max_bytes": 16384
+    },
+    "warming": true,
+    "agent": {
+        "research": {
+            "description": "Read-only Research mode. Use for web research: current information, external documentation, library/API docs, and code examples. Answers with cited sources and never builds or plans implementation work.",
+            "mode": "all",
+            "color": "info",
+            "model": "openrouter/deepseek/deepseek-v4.1-flash",
+            "temperature": 0.1,
+            "permission": {
+                "edit": "deny",
+                "bash": "deny",
+                "todowrite": "deny",
+                "task": "deny"
+            },
+            "tools": {
+                "context7*": true,
+                "gh_grep*": true
+            },
+            "prompt": "{file:./prompts/research.txt}"
+        },
+        "talk": {
+            "description": "General conversation.",
+            "mode": "primary",
+            "color": "secondary",
+            "model": "openrouter/deepseek/deepseek-v4.1-flash",
+            "permission": {
+                "edit": "deny",
+                "bash": "deny",
+                "webfetch": "deny",
+                "websearch": "deny",
+                "todowrite": "deny",
+                "task": "deny"
+            },
+            "prompt": "{file:./prompts/talk.txt}"
+        }
+    }
+}
