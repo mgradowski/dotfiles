@@ -33,6 +33,7 @@ return {
     'nvim-treesitter/nvim-treesitter-context',
     {
         'vimwiki/vimwiki',
+        enabled = false,
         init = function()
             vim.g.vimwiki_list = { {
                 path = '~/vimwiki',
