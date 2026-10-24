@@ -185,3 +185,33 @@ function cd
         builtin cd "$argv"
     end
 end
+
+function ,backup
+    for path in $argv
+        set -l src (realpath "$path")
+        set -l target "$src.bak"
+        set -l n 1
+        while test -e "$target"
+            set n (math $n + 1)
+            set target "$src.$n.bak"
+        end
+        cp "$src" "$target"
+        echo "$src -> $target"
+    end
+end
+
+function ,restore
+    for path in $argv
+        set -l src (realpath "$path")
+        set -l original (string replace -r '\.([0-9]+\.)?bak$' '' "$src")
+        if test "$original" = "$src"
+            echo "error: $path is not a .bak backup" >&2
+            continue
+        end
+        if test -e "$original"
+            ,backup "$original"
+        end
+        cp "$src" "$original"
+        echo "$src -> $original"
+    end
+end
