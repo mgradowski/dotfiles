@@ -1,0 +1,3 @@
+[provider]
+default_provider = "openrouter"
+default_model = "deepseek/deepseek-v4.1-flash-1017"
